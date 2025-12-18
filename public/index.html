@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Turn-Based PvP — 1v1 / 2v2</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="dot"></div>
+          <div>
+            <div class="title">Turn-Based PvP</div>
+            <div class="sub">1v1 or 2v2 • Turn Timer • Status Effects</div>
+          </div>
+        </div>
+
+        <div class="roominfo">
+          <div class="pill" id="roomPill">Not in a match</div>
+          <div class="pill timer" id="timerPill">—</div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- LEFT -->
+        <section class="left">
+          <canvas id="gameCanvas" width="900" height="420" aria-label="Game canvas"></canvas>
+
+          <!-- HUD -->
+          <div class="hud" id="hudGrid">
+            <div class="card" id="p0Card">
+              <div class="row">
+                <div class="name" id="p0Name">Seat 0</div>
+                <div class="role" id="p0Role">—</div>
+              </div>
+              <div class="small" id="p0Team">Team —</div>
+              <div class="bars">
+                <div class="barlabel"><span>HP</span><span id="p0HpText">—</span></div>
+                <div class="bar"><div class="fill" id="p0HpBar"></div></div>
+                <div class="barlabel"><span>Stamina</span><span id="p0StText">—</span></div>
+                <div class="bar stamina"><div class="fill" id="p0StBar"></div></div>
+              </div>
+              <div class="statusline" id="p0Statuses"></div>
+            </div>
+
+            <div class="card" id="p1Card">
+              <div class="row">
+                <div class="name" id="p1Name">Seat 1</div>
+                <div class="role" id="p1Role">—</div>
+              </div>
+              <div class="small" id="p1Team">Team —</div>
+              <div class="bars">
+                <div class="barlabel"><span>HP</span><span id="p1HpText">—</span></div>
+                <div class="bar"><div class="fill" id="p1HpBar"></div></div>
+                <div class="barlabel"><span>Stamina</span><span id="p1StText">—</span></div>
+                <div class="bar stamina"><div class="fill" id="p1StBar"></div></div>
+              </div>
+              <div class="statusline" id="p1Statuses"></div>
+            </div>
+
+            <div class="card" id="p2Card">
+              <div class="row">
+                <div class="name" id="p2Name">Seat 2</div>
+                <div class="role" id="p2Role">—</div>
+              </div>
+              <div class="small" id="p2Team">Team —</div>
+              <div class="bars">
+                <div class="barlabel"><span>HP</span><span id="p2HpText">—</span></div>
+                <div class="bar"><div class="fill" id="p2HpBar"></div></div>
+                <div class="barlabel"><span>Stamina</span><span id="p2StText">—</span></div>
+                <div class="bar stamina"><div class="fill" id="p2StBar"></div></div>
+              </div>
+              <div class="statusline" id="p2Statuses"></div>
+            </div>
+
+            <div class="card" id="p3Card">
+              <div class="row">
+                <div class="name" id="p3Name">Seat 3</div>
+                <div class="role" id="p3Role">—</div>
+              </div>
+              <div class="small" id="p3Team">Team —</div>
+              <div class="bars">
+                <div class="barlabel"><span>HP</span><span id="p3HpText">—</span></div>
+                <div class="bar"><div class="fill" id="p3HpBar"></div></div>
+                <div class="barlabel"><span>Stamina</span><span id="p3StText">—</span></div>
+                <div class="bar stamina"><div class="fill" id="p3StBar"></div></div>
+              </div>
+              <div class="statusline" id="p3Statuses"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT -->
+        <section class="right">
+          <div class="panel">
+            <div class="paneltitle">Your Setup</div>
+            <div class="hint" id="turnHint">Pick a mode, then create / join a room.</div>
+
+            <!-- MODE SWITCHER -->
+            <div class="small">Mode</div>
+            <div class="seg" id="modeSeg">
+              <button class="segbtn active" id="mode2v2" data-mode="2v2">2v2</button>
+              <button class="segbtn" id="mode1v1" data-mode="1v1">1v1</button>
+            </div>
+            <div class="small" id="modeHelp" style="margin-top:8px;">
+              2v2 needs 4 players total (2 per team). 1v1 needs 2 players.
+            </div>
+
+            <div class="small" style="margin-top:12px;">
+              Choose your character (you can change it <b>before the match starts</b>).
+            </div>
+
+            <div class="roomrow" style="margin-top:10px;">
+              <select id="roleSelect" style="flex:1; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.18); color: white; font-weight:700;">
+                <option value="Knight">Knight</option>
+                <option value="Alchemist">Alchemist</option>
+                <option value="Ranger">Ranger</option>
+                <option value="Rogue">Rogue</option>
+                <option value="Medic">Medic</option>
+                <option value="Barbarian">Barbarian</option>
+              </select>
+              <button id="selectRoleBtn" class="btn secondary">Select</button>
+            </div>
+
+            <div class="smallbox">
+              <div class="paneltitle">Target</div>
+              <div class="small">
+                Attacks target an enemy. First Aid / Protective Gear target an ally.
+              </div>
+
+              <div class="roomrow" style="margin-top:10px;">
+                <select id="targetSelect" style="flex:1; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.18); color: white; font-weight:700;">
+                  <option value="">Auto target</option>
+                  <option value="0">Seat 0</option>
+                  <option value="1">Seat 1</option>
+                  <option value="2">Seat 2</option>
+                  <option value="3">Seat 3</option>
+                </select>
+              </div>
+
+              <div class="small" id="targetHint" style="margin-top:8px;">—</div>
+            </div>
+
+            <div class="smallbox">
+              <div class="paneltitle">Action Menu</div>
+
+              <div class="actions" id="actions">
+                <button class="btn" data-action="normal">Normal</button>
+                <button class="btn" data-action="ability1">Ability 1</button>
+                <button class="btn" data-action="ability2">Ability 2</button>
+                <button class="btn" data-action="block">Block</button>
+                <button class="btn" data-action="rest">Rest</button>
+              </div>
+
+              <div class="small" id="weaknessText" style="margin-top:10px;">—</div>
+            </div>
+
+            <div class="smallbox">
+              <div class="paneltitle">Battle Log</div>
+              <div class="log" id="log"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="paneltitle">Multiplayer</div>
+
+            <div class="small" id="mpHelp">
+              Create Room gives a code. Others join using the same code.
+            </div>
+
+            <div class="roomrow">
+              <button id="createBtn" class="btn secondary">Create Room</button>
+              <button id="quickBtn" class="btn secondary">Quick Match</button>
+            </div>
+
+            <div class="roomrow">
+              <input id="roomInput" placeholder="Room code (e.g. Q7K2M)" maxlength="8" />
+              <button id="joinBtn" class="btn secondary">Join</button>
+            </div>
+
+            <div class="roomrow">
+              <button id="startBtn" class="btn secondary">Start (host / dev)</button>
+            </div>
+
+            <div class="small" id="mpStatus">—</div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Tip: For local testing, open 2 tabs for 1v1 or 4 tabs for 2v2.
+      </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>

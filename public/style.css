@@ -1,0 +1,237 @@
+:root{
+  --bg:#0b1020;
+  --panel:#111a33;
+  --text:#eaf0ff;
+  --muted:#b7c3ff;
+  --line:rgba(255,255,255,.12);
+  --good:rgba(74, 222, 128, 0.9);
+  --bad:rgba(248, 113, 113, 0.95);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 500px at 30% 10%, rgba(99,102,241,.25), transparent 60%),
+    radial-gradient(900px 400px at 70% 0%, rgba(34,197,94,.18), transparent 55%),
+    var(--bg);
+  color:var(--text);
+}
+
+#app{ max-width:1200px; margin:0 auto; padding:18px; }
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border-radius:16px;
+}
+
+.brand{ display:flex; align-items:center; gap:12px; }
+.dot{
+  width:14px; height:14px; border-radius:999px;
+  background: rgba(99,102,241,.9);
+  box-shadow: 0 0 0 6px rgba(99,102,241,.15);
+}
+.title{ font-weight:800; letter-spacing:.2px; }
+.sub{ color:var(--muted); font-size:12px; margin-top:2px; }
+
+.roominfo{ display:flex; gap:10px; align-items:center; }
+.pill{
+  border:1px solid var(--line);
+  background: rgba(17,26,51,.6);
+  padding:8px 10px;
+  border-radius:999px;
+  font-size:12px;
+  color:var(--muted);
+}
+.pill.timer{ color:var(--text); }
+
+.layout{ display:grid; grid-template-columns: 1.6fr 1fr; gap:14px; margin-top:14px; }
+@media (max-width: 980px){
+  .layout{ grid-template-columns: 1fr; }
+}
+
+.left, .right{ display:flex; flex-direction:column; gap:14px; }
+
+#gameCanvas{
+  width:100%;
+  height:auto;
+  border-radius:18px;
+  border:1px solid var(--line);
+  background: #0a122a;
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+/* HUD grid: defaults to 2 columns, and looks great in 2v2.
+   In 1v1, p2/p3 are hidden by JS, leaving a clean 2-card layout. */
+.hud{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+
+.card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+}
+
+.row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.name{ font-weight:800; }
+.role{ color:var(--muted); font-size:12px; }
+
+.bars{ margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+.barlabel{ display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+
+.bar{
+  height:10px;
+  background: rgba(255,255,255,.08);
+  border-radius:999px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,.08);
+}
+.fill{ height:100%; width:0%; background: var(--good); }
+.bar.stamina .fill{ background: rgba(99,102,241,.9); }
+
+.statusline{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+  min-height:18px;
+}
+
+.panel{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+  background: rgba(17,26,51,.55);
+}
+
+.paneltitle{ font-weight:800; margin-bottom:8px; }
+.hint{ color:var(--muted); font-size:12px; margin-bottom:10px; }
+
+.actions{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+
+.btn{
+  appearance:none;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition: transform .04s ease, background .15s ease, opacity .15s ease;
+}
+.btn:active{ transform: translateY(1px); }
+.btn:hover{ background: rgba(255,255,255,.10); }
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.btn.secondary{ width:100%; }
+
+.smallbox{
+  margin-top:12px;
+  border-top:1px solid rgba(255,255,255,.10);
+  padding-top:12px;
+}
+
+.small{ font-size:12px; color:var(--muted); line-height:1.35; }
+
+.log{
+  height:190px;
+  overflow:auto;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;
+  padding:10px;
+  background: rgba(0,0,0,.16);
+  font-size:12px;
+  color: var(--text);
+}
+.log .line{ color:var(--muted); margin-bottom:6px; }
+.log .line b{ color:var(--text); }
+
+.roomrow{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+#roomInput{
+  flex:1;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  outline:none;
+  font-weight:800;
+  letter-spacing:.9px;
+  text-transform: uppercase;
+}
+
+/* Dropdowns */
+select{
+  appearance:none;
+  outline:none;
+}
+select:focus{
+  border-color: rgba(99,102,241,.55);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.12);
+}
+
+.footer{
+  margin-top:14px;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  opacity:.9;
+}
+
+/* -------------------------
+   Mode switcher (segmented)
+   ------------------------- */
+.seg{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+  padding:6px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+}
+
+.segbtn{
+  flex:1;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:900;
+  letter-spacing:.4px;
+  cursor:pointer;
+  transition: background .15s ease, transform .04s ease, color .15s ease;
+}
+.segbtn:active{ transform: translateY(1px); }
+.segbtn:hover{ background: rgba(255,255,255,.10); color: var(--text); }
+.segbtn.active{
+  background: rgba(99,102,241,.25);
+  border-color: rgba(99,102,241,.55);
+  color: var(--text);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.10);
+}

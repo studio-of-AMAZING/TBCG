@@ -1,0 +1,13 @@
+{
+  "name": "turn-based-combat-game",
+  "version": "1.0.0",
+  "description": "2D turn-based PvP combat game (Knight vs Wizard) with timers and status effects. Express + Socket.IO.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
